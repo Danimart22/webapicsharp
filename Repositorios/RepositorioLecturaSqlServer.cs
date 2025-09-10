@@ -216,7 +216,7 @@ namespace webapicsharp.Repositorios
                 string cadenaConexion = _proveedorConexion.ObtenerCadenaConexion();
 
                 // ==============================================================================
-                // FASE 6: CONEXIÓN A SQL SERVER
+                // FASE 6: CONEXIÓN A SQL SERVER h
                 // ==============================================================================
 
                 // Crear conexión específica de SQL Server usando Microsoft.Data.SqlClient
