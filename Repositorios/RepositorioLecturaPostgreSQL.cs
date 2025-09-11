@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using Npgsql; // Paquete para PostgreSQL
+using Npgsql;
 using webapicsharp.Repositorios.Abstracciones;
 using webapicsharp.Servicios.Abstracciones;
 using webapicsharp.Servicios.Utilidades;
@@ -30,7 +30,6 @@ namespace webapicsharp.Repositorios
             string esquemaFinal = string.IsNullOrWhiteSpace(esquema) ? "" : esquema.Trim();
             int limiteFinal = limite ?? 1000;
 
-            // PostgreSQL usa comillas dobles y LIMIT
             string consultaMDB = $"SELECT * FROM \"{nombreTabla}\" LIMIT {limiteFinal}";
 
             var resultados = new List<Dictionary<string, object?>>();
