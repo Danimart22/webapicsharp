@@ -5,12 +5,13 @@ using System;
 
 // Importa la API para construir la aplicación web y el pipeline HTTP.
 using Microsoft.AspNetCore.Builder;
-
+using webapicsharp.Repositorios.RepositorioConsultaMariaDB;
 // Importa la API para registrar servicios en el contenedor de inyección de dependencias (DIP).
 using Microsoft.Extensions.DependencyInjection;
 
 // Importa utilidades para detectar el entorno (Desarrollo, Producción, etc.).
 using Microsoft.Extensions.Hosting;
+using webapicsharp.Repositorios;
 
 // Crea el "builder": punto de inicio para configurar servicios y la aplicación.
 var builder = WebApplication.CreateBuilder(args);
@@ -102,12 +103,18 @@ switch (proveedorBD.ToLower())
         // Usar PostgreSQL cuando DatabaseProvider = "Postgres"
          builder.Services.AddScoped<webapicsharp.Repositorios.Abstracciones.IRepositorioLecturaTabla,
                                           webapicsharp.Repositorios.RepositorioLecturaPostgreSQL>();
+        builder.Services.AddScoped<webapicsharp.Repositorios.Abstracciones.IRepositorioConsultas,
+                           webapicsharp.Repositorios.RepositorioConsultaPostgreSQL.RepositorioConsultaPostgreSQL>();
         break;
     case "mariadb":
     case "mysql":
         // Usar MariaDB cuando DatabaseProvider = "MariaDB" o "MySQL"
     builder.Services.AddScoped<webapicsharp.Repositorios.Abstracciones.IRepositorioLecturaTabla,
                          webapicsharp.Repositorios.RepositorioLecturaMariaDB>();
+                         builder.Services.AddScoped<
+    webapicsharp.Repositorios.Abstracciones.IRepositorioConsultas,
+    webapicsharp.Repositorios.RepositorioConsultaMariaDB.RepositorioConsultaMariaDB
+>();
         break;
     case "sqlserver":
     case "sqlserverexpress":
