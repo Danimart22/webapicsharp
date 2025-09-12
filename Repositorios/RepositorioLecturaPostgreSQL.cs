@@ -17,7 +17,6 @@ namespace webapicsharp.Repositorios
         {
             _proveedorConexion = proveedorConexion ?? throw new ArgumentNullException(nameof(proveedorConexion), "IProveedorConexion no puede ser NULL. Verifique el registro en program.cs");
         }
-
         public async Task<IReadOnlyList<Dictionary<string, object?>>> ObtenerFilasAsync(
             string nombreTabla,
             string? esquema,
@@ -25,12 +24,13 @@ namespace webapicsharp.Repositorios
         )
         {
             if (string.IsNullOrWhiteSpace(nombreTabla))
-                throw new ArgumentException("El nombre de la tabla no puede estar vacio", nameof(nombreTabla));
+                throw new ArgumentException("El nombre de la tabla no puede estar vacío", nameof(nombreTabla));
 
-            string esquemaFinal = string.IsNullOrWhiteSpace(esquema) ? "" : esquema.Trim();
+            string esquemaFinal = string.IsNullOrWhiteSpace(esquema) ? "public" : esquema.Trim();
             int limiteFinal = limite ?? 1000;
+            nombreTabla = nombreTabla.ToLowerInvariant();
 
-            string consultaMDB = $"SELECT * FROM \"{nombreTabla}\" LIMIT {limiteFinal}";
+            string consultaMDB = $"SELECT * FROM {esquemaFinal}.{nombreTabla} LIMIT {limiteFinal}";
 
             var resultados = new List<Dictionary<string, object?>>();
 
@@ -74,7 +74,6 @@ namespace webapicsharp.Repositorios
 
             return resultados;
         }
-
         public async Task<IReadOnlyList<Dictionary<string, object?>>> ObtenerPorClaveAsync(
             string nombreTabla,
             string? esquema,
@@ -89,8 +88,10 @@ namespace webapicsharp.Repositorios
             if (string.IsNullOrWhiteSpace(valor))
                 throw new ArgumentException("El valor no puede estar vacío.", nameof(valor));
 
-            string esquemaFinal = string.IsNullOrWhiteSpace(esquema) ? "" : esquema.Trim();
-            string consultaSql = $"SELECT * FROM \"{nombreTabla}\" WHERE \"{nombreClave}\" = @valor";
+            string esquemaFinal = string.IsNullOrWhiteSpace(esquema) ? "public" : esquema.Trim();
+
+            nombreTabla = nombreTabla.ToLowerInvariant();
+            string consultaSql = $"SELECT * FROM {esquemaFinal}.{nombreTabla} WHERE \"{nombreClave}\" = @valor";
 
             var resultados = new List<Dictionary<string, object?>>();
 
@@ -133,7 +134,6 @@ namespace webapicsharp.Repositorios
 
             return resultados;
         }
-
         public async Task<bool> CrearAsync(
            string nombreTabla,
            string? esquema,
@@ -146,7 +146,9 @@ namespace webapicsharp.Repositorios
             if (datos == null || !datos.Any())
                 throw new ArgumentException("Los datos no pueden estar vacíos.", nameof(datos));
 
-            string esquemaFinal = string.IsNullOrWhiteSpace(esquema) ? "" : esquema.Trim();
+            string esquemaFinal = string.IsNullOrWhiteSpace(esquema) ? "public" : esquema.Trim();
+
+            nombreTabla = nombreTabla.ToLowerInvariant();
 
             var datosFinales = new Dictionary<string, object?>(datos);
             if (!string.IsNullOrWhiteSpace(camposEncriptar))
@@ -168,7 +170,7 @@ namespace webapicsharp.Repositorios
 
             var columnas = string.Join(", ", datosFinales.Keys.Select(k => $"\"{k}\""));
             var parametros = string.Join(", ", datosFinales.Keys.Select(k => $"@{k}"));
-            string consultaSql = $"INSERT INTO \"{nombreTabla}\" ({columnas}) VALUES ({parametros})";
+            string consultaSql = $"INSERT INTO {esquemaFinal}.{nombreTabla} ({columnas}) VALUES ({parametros})";
 
             try
             {
@@ -202,7 +204,6 @@ namespace webapicsharp.Repositorios
                 );
             }
         }
-
         public async Task<int> ActualizarAsync(
                    string nombreTabla,
                    string? esquema,
@@ -224,7 +225,8 @@ namespace webapicsharp.Repositorios
             if (datos == null || !datos.Any())
                 throw new ArgumentException("Los datos a actualizar no pueden estar vacíos.", nameof(datos));
 
-            string esquemaFinal = string.IsNullOrWhiteSpace(esquema) ? "" : esquema.Trim();
+            string esquemaFinal = string.IsNullOrWhiteSpace(esquema) ? "public" : esquema.Trim();
+            nombreTabla = nombreTabla.ToLowerInvariant();
 
             var datosFinales = new Dictionary<string, object?>(datos);
             if (!string.IsNullOrWhiteSpace(camposEncriptar))
@@ -245,7 +247,7 @@ namespace webapicsharp.Repositorios
             }
 
             var clausulaSet = string.Join(", ", datosFinales.Keys.Select(k => $"\"{k}\" = @{k}"));
-            string consultaSql = $"UPDATE \"{nombreTabla}\" SET {clausulaSet} WHERE \"{nombreClave}\" = @valorClave";
+            string consultaSql = $"UPDATE {esquemaFinal}.{nombreTabla} SET {clausulaSet} WHERE \"{nombreClave}\" = @valorClave";
 
             try
             {
@@ -280,7 +282,6 @@ namespace webapicsharp.Repositorios
                 );
             }
         }
-
         public async Task<int> EliminarAsync(
             string nombreTabla,
             string? esquema,
@@ -297,8 +298,10 @@ namespace webapicsharp.Repositorios
             if (string.IsNullOrWhiteSpace(valorClave))
                 throw new ArgumentException("El valor de la clave no puede estar vacío.", nameof(valorClave));
 
-            string esquemaFinal = string.IsNullOrWhiteSpace(esquema) ? "" : esquema.Trim();
-            string consultaSql = $"DELETE FROM \"{nombreTabla}\" WHERE \"{nombreClave}\" = @valorClave";
+            string esquemaFinal = string.IsNullOrWhiteSpace(esquema) ? "public" : esquema.Trim();
+            nombreTabla = nombreTabla.ToLowerInvariant();
+
+            string consultaSql = $"DELETE FROM {esquemaFinal}.{nombreTabla} WHERE \"{nombreClave}\" = @valorClave";
 
             try
             {
@@ -329,7 +332,6 @@ namespace webapicsharp.Repositorios
                 );
             }
         }
-
         public async Task<string?> ObtenerHashContrasenaAsync(
             string nombreTabla,
             string? esquema,
@@ -350,8 +352,10 @@ namespace webapicsharp.Repositorios
             if (string.IsNullOrWhiteSpace(valorUsuario))
                 throw new ArgumentException("El valor de usuario no puede estar vacío.", nameof(valorUsuario));
 
-            string esquemaFinal = string.IsNullOrWhiteSpace(esquema) ? "" : esquema.Trim();
-            string consultaSql = $"SELECT \"{campoContrasena}\" FROM \"{nombreTabla}\" WHERE \"{campoUsuario}\" = @valorUsuario";
+            string esquemaFinal = string.IsNullOrWhiteSpace(esquema) ? "public" : esquema.Trim();
+            nombreTabla = nombreTabla.ToLowerInvariant();
+
+            string consultaSql = $"SELECT \"{campoContrasena}\" FROM {esquemaFinal}.{nombreTabla} WHERE \"{campoUsuario}\" = @valorUsuario";
 
             try
             {
