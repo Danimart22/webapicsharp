@@ -100,14 +100,14 @@ switch (proveedorBD.ToLower())
 {
     case "postgres":
         // Usar PostgreSQL cuando DatabaseProvider = "Postgres"
-        //        builder.Services.AddScoped<webapicsharp.Repositorios.Abstracciones.IRepositorioLecturaTabla,
-        //                                   webapicsharp.Repositorios.RepositorioLecturaPostgreSQL>();
+         builder.Services.AddScoped<webapicsharp.Repositorios.Abstracciones.IRepositorioLecturaTabla,
+                                          webapicsharp.Repositorios.RepositorioLecturaPostgreSQL>();
         break;
     case "mariadb":
     case "mysql":
         // Usar MariaDB cuando DatabaseProvider = "MariaDB" o "MySQL"
-        //        builder.Services.AddScoped<webapicsharp.Repositorios.Abstracciones.IRepositorioLecturaTabla,
-        //                                   webapicsharp.Repositorios.RepositorioLecturaMariaDB>();
+    builder.Services.AddScoped<webapicsharp.Repositorios.Abstracciones.IRepositorioLecturaTabla,
+                         webapicsharp.Repositorios.RepositorioLecturaMariaDB>();
         break;
     case "sqlserver":
     case "sqlserverexpress":

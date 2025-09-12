@@ -1995,24 +1995,31 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\Daniel\\.nuget\\packages\\": {}
+    "C:\\Users\\danim\\.nuget\\packages\\": {},
+    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Daniel\\Downloads\\ProyectoAppWeb\\webapicsharp (2)\\webapicsharp\\webapicsharp.csproj",
+      "projectUniqueName": "C:\\Users\\danim\\OneDrive\\Escritorio\\App y web\\webapicsharp\\webapicsharp.csproj",
       "projectName": "webapicsharp",
-      "projectPath": "C:\\Users\\Daniel\\Downloads\\ProyectoAppWeb\\webapicsharp (2)\\webapicsharp\\webapicsharp.csproj",
-      "packagesPath": "C:\\Users\\Daniel\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Daniel\\Downloads\\ProyectoAppWeb\\webapicsharp (2)\\webapicsharp\\obj\\",
+      "projectPath": "C:\\Users\\danim\\OneDrive\\Escritorio\\App y web\\webapicsharp\\webapicsharp.csproj",
+      "packagesPath": "C:\\Users\\danim\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\danim\\OneDrive\\Escritorio\\App y web\\webapicsharp\\obj\\",
       "projectStyle": "PackageReference",
+      "fallbackFolders": [
+        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+      ],
       "configFilePaths": [
-        "C:\\Users\\Daniel\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        "C:\\Users\\danim\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
         "net8.0"
       ],
       "sources": {
+        "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
